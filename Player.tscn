@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bafanrvhgunmk"]
+
+[ext_resource type="Script" uid="uid://dfof73a5tyrl8" path="res://player.gd" id="1_xhfnw"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0rwas"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scj13"]
+height = 1.9619141
+
+[node name="Player1" type="CharacterBody3D" unique_id=354788496]
+collision_layer = 2
+script = ExtResource("1_xhfnw")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1389490474]
+replication_config = SubResource("SceneReplicationConfig_0rwas")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=483074144]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0.9672475, 0)
+radial_segments = 24
+rings = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1953148545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9751246, 0)
+shape = SubResource("CapsuleShape3D_scj13")
+
+[node name="CameraSpawnMarker" type="Marker3D" parent="." unique_id=984295764]
+unique_name_in_owner = true
+transform = Transform3D(0.99960893, 0.0057650805, -0.02736229, 0, 0.97851664, 0.20616794, 0.02796303, -0.20608732, 0.978134, -0.001373291, 2.2653046, 1.273426)

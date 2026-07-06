@@ -1,0 +1,67 @@
+[gd_scene format=4 uid="uid://qxdwl738vo6w"]
+
+[ext_resource type="Script" uid="uid://l65tvyf0fplp" path="res://network_tester_ui.gd" id="1_1yviv"]
+[ext_resource type="PackedScene" uid="uid://bafanrvhgunmk" path="res://Player.tscn" id="1_v7tyh"]
+[ext_resource type="Script" uid="uid://hhc4ksd2fhou" path="res://multiplayer_spawner.gd" id="3_cxwu1"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_v7tyh"]
+_surfaces = [{
+"aabb": AABB(-10, -0.05, -10, 20, 0.1, 20),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAgwc3MTL0AACBBAAAgwc3MTL0AACDBAAAgwc3MTD0AACDBAAAgQc3MTL0AACDBAAAgwc3MTL0AACDBAAAgwc3MTL0AACBBAAAgwc3MTD0AACDBAAAgwc3MTL0AACDBAAAgQc3MTL0AACDBAAAgwc3MTD0AACDBAAAgwc3MTD0AACBBAAAgwc3MTL0AACBBAAAgwc3MTL0AACBBAAAgwc3MTD0AACBBAAAgQc3MTD0AACBBAAAgQc3MTD0AACBBAAAgwc3MTD0AACBBAAAgwc3MTD0AACDBAAAgwc3MTL0AACBBAAAgQc3MTL0AACBBAAAgQc3MTL0AACDBAAAgQc3MTD0AACBBAAAgQc3MTL0AACBBAAAgwc3MTL0AACBBAAAgQc3MTL0AACDBAAAgQc3MTL0AACBBAAAgQc3MTD0AACBBAAAgQc3MTL0AACDBAAAgQc3MTD0AACDBAAAgwc3MTD0AACDBAAAgwc3MTD0AACDBAAAgQc3MTD0AACDBAAAgQc3MTD0AACBBAAAgQc3MTD0AACBBAAAgQc3MTD0AACDBAAAgQc3MTL0AACDBAAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_v7tyh"]
+data = PackedVector3Array(-10, -0.05, 10, -10, -0.05, -10, -10, 0.05, -10, 10, -0.05, -10, -10, -0.05, -10, -10, -0.05, 10, -10, 0.05, -10, -10, -0.05, -10, 10, -0.05, -10, -10, 0.05, -10, -10, 0.05, 10, -10, -0.05, 10, -10, -0.05, 10, -10, 0.05, 10, 10, 0.05, 10, 10, 0.05, 10, -10, 0.05, 10, -10, 0.05, -10, -10, -0.05, 10, 10, -0.05, 10, 10, -0.05, -10, 10, 0.05, 10, 10, -0.05, 10, -10, -0.05, 10, 10, -0.05, -10, 10, -0.05, 10, 10, 0.05, 10, 10, -0.05, -10, 10, 0.05, -10, -10, 0.05, -10, -10, 0.05, -10, 10, 0.05, -10, 10, 0.05, 10, 10, 0.05, 10, 10, 0.05, -10, 10, -0.05, -10)
+
+[node name="Level" type="Node3D" unique_id=204842885]
+
+[node name="UI" type="Control" parent="." unique_id=220443155]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1yviv")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="UI" unique_id=541581183]
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 66.0
+
+[node name="ServerButton" type="Button" parent="UI/HBoxContainer" unique_id=507414692]
+layout_mode = 2
+text = "SERVER"
+
+[node name="ClientButton" type="Button" parent="UI/HBoxContainer" unique_id=1334059237]
+layout_mode = 2
+text = "CLIENT"
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=268481849]
+_spawnable_scenes = PackedStringArray("uid://bafanrvhgunmk")
+spawn_path = NodePath("..")
+script = ExtResource("3_cxwu1")
+network_player = ExtResource("1_v7tyh")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=451271398]
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1983364107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34350586, 0)
+mesh = SubResource("ArrayMesh_v7tyh")
+
+[node name="Collider" type="CollisionShape3D" parent="Ground" unique_id=2135060755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34350586, 0)
+shape = SubResource("ConcavePolygonShape3D_v7tyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1762345847]
+transform = Transform3D(0.73600215, 0.40333176, 0.54371345, 0, -0.8031466, 0.5957816, 0.67697924, -0.4384966, -0.59111756, 0, 3.6939318, 0)
+shadow_enabled = true
+
+[connection signal="pressed" from="UI/HBoxContainer/ServerButton" to="UI" method="_on_server_button_pressed"]
+[connection signal="pressed" from="UI/HBoxContainer/ClientButton" to="UI" method="_on_client_button_pressed"]
