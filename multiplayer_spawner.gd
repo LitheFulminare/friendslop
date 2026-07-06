@@ -1,6 +1,5 @@
 class_name MultiplayerPlayerSpawner extends MultiplayerSpawner
 
-#@onready var player_1: CharacterBody3D = %Player1
 @export var network_player: PackedScene
 
 func _ready() -> void:
